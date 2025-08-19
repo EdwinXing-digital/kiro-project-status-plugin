@@ -1,0 +1,72 @@
+{
+  "name": "project-status-tracker",
+  "publisher": "edwin-xing",
+  "displayName": "Project Status Tracker",
+  "description": "Track project status by analyzing requirements.md and tasks.md files",
+  "version": "0.0.3",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "projectStatusTracker.showDashboard",
+        "title": "Show Project Status Dashboard",
+        "category": "Project Status"
+      },
+      {
+        "command": "projectStatusTracker.refreshStatus",
+        "title": "Refresh Project Status",
+        "category": "Project Status"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "projectStatusView",
+          "name": "Project Status",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "projectStatus",
+          "title": "Project Status",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "projectStatusTracker.refreshStatus",
+          "when": "view == projectStatusView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "typescript": "^4.9.4"
+  },
+  "dependencies": {
+    "markdown-it": "^13.0.1",
+    "@types/markdown-it": "^12.2.3"
+  }
+}
